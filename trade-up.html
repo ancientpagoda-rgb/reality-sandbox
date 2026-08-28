@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a1315" />
+  <title>Trade-Up · Mica vs Hermes</title>
+  <link rel="stylesheet" href="./trade-up.css" />
+</head>
+<body>
+  <main class="trade-up-app">
+    <section class="trade-up-panel trade-up-panel--masthead">
+      <p class="trade-up-eyebrow">Trade-Up Competition</p>
+      <h1>Mica vs Hermes</h1>
+      <p class="trade-up-copy">Two autonomous strategies share one fixed economy. Mine simulated work units, craft up the chain, and sell into the same seeded market.</p>
+      <nav class="trade-up-links"><a href="./frontier-lab.html">Frontier Lab</a><a href="./index.html">Eidolon</a></nav>
+    </section>
+
+    <section class="trade-up-panel trade-up-panel--rules">
+      <p class="trade-up-eyebrow">Contest rules</p>
+      <div class="trade-up-rule-grid">
+        <span>System budget</span><strong id="rule-budget">12,000 units</strong>
+        <span>Resource split</span><strong>50% / 50%</strong>
+        <span>Starting coins</span><strong>0</strong>
+        <span>Market</span><strong>same seed</strong>
+      </div>
+      <p class="trade-up-note">Mining is simulated bookkeeping: no wallet, network traffic, real crypto, or real-money orders.</p>
+    </section>
+
+    <section class="trade-up-panel trade-up-panel--scoreboard">
+      <div class="trade-up-score-head"><div><p class="trade-up-eyebrow">Live scoreboard</p><h2 id="status">Round 0 / 240</h2></div><strong id="winner">running</strong></div>
+      <canvas id="wealth-chart" aria-label="Wealth history chart"></canvas>
+      <div class="trade-up-contestants">
+        <article class="contestant contestant--mica"><div class="contestant-head"><h3>Mica</h3><span>adaptive</span></div><strong id="mica-wealth">0.00</strong><small>marked wealth</small><dl id="mica-stats"></dl></article>
+        <article class="contestant contestant--hermes"><div class="contestant-head"><h3>Hermes</h3><span>momentum</span></div><strong id="hermes-wealth">0.00</strong><small>marked wealth</small><dl id="hermes-stats"></dl></article>
+      </div>
+    </section>
+
+    <section class="trade-up-panel trade-up-panel--controls">
+      <div class="trade-up-button-row"><button id="toggle-run" type="button">Pause</button><button id="step-once" type="button">Step</button><button id="reset" type="button">Reset</button></div>
+      <label class="trade-up-speed"><span>Animation speed</span><input id="speed" type="range" min="1" max="30" value="8" /><strong id="speed-readout">8 rounds/s</strong></label>
+      <p id="allocation" class="trade-up-note"></p>
+    </section>
+
+    <section class="trade-up-panel trade-up-panel--ledger">
+      <p class="trade-up-eyebrow">Latest ledger entries</p>
+      <ol id="ledger" class="trade-up-ledger"></ol>
+    </section>
+  </main>
+  <script type="module" src="./trade-up.js"></script>
+</body>
+</html>

@@ -36,6 +36,11 @@ loop or a cosmological solver to the planetary simulation.
 castles. It is intentionally self-contained and does not alter the living-planet
 simulation chain.
 
+`trade-up.html` is a separate deterministic contest route. Mica and Hermes each
+receive half of a fixed virtual compute budget and compete by mining simulated
+resources, crafting trade-up recipes, and selling into the same seeded market.
+It does not perform cryptocurrency mining, network trading, or real-money orders.
+
 The globe renderer reads `core/planet.js`, `core/living-systems.js`, `core/water-cycle.js`, `core/world.js`, and `core/biosphere.js` directly. It does not replace the canvas, monkey-patch a second renderer, or draw an unrelated Earth surface over the simulated planet.
 
 The seasonal-resource and trait-journal design is informed by [BiomeSimulator](https://github.com/andrenepomuceno/BiomeSimulator) (Apache-2.0) and [Genesis](https://github.com/bukkbeek/Genesis) (MIT). Eidolon implements its own deterministic browser modules and preserves those projects’ credit separately from its code.

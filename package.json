@@ -17,6 +17,7 @@
     "check:visual": "node scripts/visual-quality-check.cjs",
     "check:surface": "node scripts/surface-mode-smoke.cjs",
     "check:view": "node scripts/continuous-world-view-check.cjs",
+    "check:trade-up": "node scripts/trade-up-competition-check.mjs",
     "check:inspector": "node scripts/creature-inspector-check.cjs",
     "check:morphology": "node scripts/unified-morphology-check.cjs",
     "check:grazer-energy": "node scripts/grazer-energy-profile.cjs",
