@@ -4,8 +4,8 @@ const first = getTradeUpSnapshot(runTradeUpCompetition());
 const second = getTradeUpSnapshot(runTradeUpCompetition());
 
 if (JSON.stringify(first) !== JSON.stringify(second)) throw new Error('Trade-up contest is not deterministic.');
-if (first.round !== 240 || !first.finished) throw new Error('Trade-up contest did not finish at the configured round.');
-if (first.players.length !== 2 || first.players.some(player => player.computeBudget !== 6000)) {
+if (first.round !== 720 || !first.finished) throw new Error('Trade-up contest did not finish at the configured round.');
+if (first.players.length !== 2 || first.players.some(player => player.computeBudget !== 18000)) {
   throw new Error('Trade-up contest did not split the compute budget equally.');
 }
 if (first.players.some(player => player.computeUsed > player.computeBudget)) throw new Error('A contestant exceeded its compute budget.');

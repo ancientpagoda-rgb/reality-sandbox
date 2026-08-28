@@ -3,6 +3,7 @@ import { createTradeUpCompetition, getTradeUpSnapshot, stepTradeUpCompetition } 
 const elements = {
   status: document.getElementById('status'),
   winner: document.getElementById('winner'),
+  ruleBudget: document.getElementById('rule-budget'),
   chart: document.getElementById('wealth-chart'),
   toggle: document.getElementById('toggle-run'),
   step: document.getElementById('step-once'),
@@ -74,6 +75,7 @@ function drawChart() {
 function render() {
   const snapshot = getTradeUpSnapshot(state);
   elements.status.textContent = `Round ${snapshot.round} / ${snapshot.rounds}`;
+  elements.ruleBudget.textContent = `${state.rules.totalComputeUnits.toLocaleString()} units`;
   elements.winner.textContent = snapshot.finished ? (snapshot.winner === 'tie' ? 'tie' : `${snapshot.winner} wins`) : 'running';
   elements.toggle.textContent = running && !state.finished ? 'Pause' : 'Run';
   const [mica, hermes] = snapshot.players;

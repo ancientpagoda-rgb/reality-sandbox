@@ -2,8 +2,10 @@ const RAW_GOODS = ['ore', 'timber', 'salt'];
 
 export const TRADE_UP_RULES = Object.freeze({
   seed: 20260827,
-  rounds: 240,
-  totalComputeUnits: 12000,
+  durationDays: 3,
+  roundsPerDay: 240,
+  rounds: 720,
+  totalComputeUnits: 36000,
   contestants: Object.freeze({ mica: 0.5, hermes: 0.5 }),
   startingCoins: 0,
 });
