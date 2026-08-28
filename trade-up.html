@@ -19,13 +19,26 @@
     <section class="trade-up-panel trade-up-panel--rules">
       <p class="trade-up-eyebrow">Contest rules</p>
       <div class="trade-up-rule-grid">
-        <span>System budget</span><strong id="rule-budget">12,000 units</strong>
+        <span>System budget</span><strong id="rule-budget">36,000 units</strong>
         <span>Duration</span><strong>3 simulated days</strong>
         <span>Resource split</span><strong>50% / 50%</strong>
         <span>Starting coins</span><strong>0</strong>
         <span>Market</span><strong>same seed</strong>
       </div>
       <p class="trade-up-note">Mining is simulated bookkeeping: no wallet, network traffic, real crypto, or real-money orders.</p>
+    </section>
+
+    <section class="trade-up-panel trade-up-panel--chain">
+      <p class="trade-up-eyebrow">Production chain</p>
+      <div class="trade-up-chain" aria-label="Ore and timber become tools, tools and salt become luxury goods, and luxury goods become charters">
+        <div class="trade-up-chain-node"><strong>ORE + TIMBER</strong><span>→ TOOLS</span></div>
+        <div class="trade-up-chain-arrow" aria-hidden="true">→</div>
+        <div class="trade-up-chain-node"><strong>TOOLS + SALT</strong><span>→ LUXURY</span></div>
+        <div class="trade-up-chain-arrow" aria-hidden="true">→</div>
+        <div class="trade-up-chain-node trade-up-chain-node--final"><strong>2 LUXURY + TOOLS</strong><span>→ CHARTER</span></div>
+      </div>
+      <div class="trade-up-chain-race"><p><strong>Mica</strong><span id="mica-chain">tier 0 · no completions</span></p><p><strong>Hermes</strong><span id="hermes-chain">tier 0 · no completions</span></p></div>
+      <p id="chain-status" class="trade-up-note">The chain is waiting for its first craft.</p>
     </section>
 
     <section class="trade-up-panel trade-up-panel--scoreboard">

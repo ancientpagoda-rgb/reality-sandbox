@@ -79,19 +79,23 @@ function recipeMargin(recipe, prices) {
   return prices[recipe.id] - materialValue;
 }
 
-function createContestant(id, label, style, share) {
+function createContestant(id, label, style, share, startingCoins) {
   return {
     id,
     label,
     style,
     share,
-    coins: TRADE_UP_RULES.startingCoins,
+    coins: startingCoins,
     inventory: Object.fromEntries(GOODS.map(good => [good, 0])),
     computeUsed: 0,
     minedUnits: 0,
     craftedUnits: 0,
+    craftedByRecipe: Object.fromEntries(TRADE_UP_RECIPES.map(recipe => [recipe.id, 0])),
     soldUnits: 0,
+    soldByGood: Object.fromEntries(GOODS.map(good => [good, 0])),
     trades: 0,
+    highestTier: 0,
+    chainCompletions: 0,
     lastAction: 'waiting for the market',
     history: [],
   };
@@ -153,19 +157,23 @@ function craft(player, recipe, round) {
   consumeInputs(player, recipe);
   player.inventory[recipe.id] += 1;
   player.craftedUnits += 1;
+  player.craftedByRecipe[recipe.id] += 1;
+  player.highestTier = Math.max(player.highestTier, recipe.tier);
+  if (recipe.tier === TRADE_UP_RECIPES.at(-1).tier) player.chainCompletions += 1;
   player.computeUsed += recipe.work;
   player.lastAction = `crafted ${recipe.id}`;
   return { round, actor: player.id, type: 'craft', detail: player.lastAction };
 }
 
-function sell(player, good, prices, round, reason = '') {
-  const amount = player.inventory[good] || 0;
+function sell(player, good, prices, round, reason = '', requestedAmount = null) {
+  const amount = Math.min(player.inventory[good] || 0, requestedAmount ?? Number.POSITIVE_INFINITY);
   if (amount <= 0) return null;
   const fee = prices[good] * 0.04;
   const proceeds = amount * (prices[good] - fee);
   player.inventory[good] = 0;
   player.coins = roundMoney(player.coins + proceeds);
   player.soldUnits += amount;
+  player.soldByGood[good] += amount;
   player.trades += 1;
   player.computeUsed += 2;
   player.lastAction = `sold ${amount} ${good}${reason ? ` · ${reason}` : ''}`;
@@ -183,18 +191,27 @@ function buyMissing(player, good, prices, round) {
   return { round, actor: player.id, type: 'buy', detail: player.lastAction };
 }
 
+function chainReserve(player, good) {
+  const luxury = Math.min(2, player.inventory.luxury || 0);
+  if (good === 'luxury') return luxury;
+  if (good === 'tools') return Math.min(player.inventory.tools || 0, 3 - luxury);
+  return 0;
+}
+
 function shouldSellMica(player, prices) {
   for (const recipe of [...TRADE_UP_RECIPES].reverse()) {
-    if ((player.inventory[recipe.id] || 0) > 0 && (prices[recipe.id] / BASE_PRICES[recipe.id] > 1.02 || recipeMargin(recipe, prices) < 0)) return recipe.id;
+    const amount = Math.max(0, (player.inventory[recipe.id] || 0) - chainReserve(player, recipe.id));
+    if (amount > 0 && (prices[recipe.id] / BASE_PRICES[recipe.id] > 1.02 || recipeMargin(recipe, prices) < 0)) return { good: recipe.id, amount };
   }
   return null;
 }
 
 function shouldSellHermes(player, prices, round) {
   const goods = ['charter', 'luxury', 'tools', 'ore', 'timber', 'salt'];
-  return goods.find(good => (player.inventory[good] || 0) > 0 && (
-    good === 'charter' || prices[good] > BASE_PRICES[good] * (round % 6 < 3 ? 0.95 : 1.08)
-  )) || null;
+  return goods.map(good => ({ good, amount: Math.max(0, (player.inventory[good] || 0) - chainReserve(player, good)) }))
+    .find(({ good, amount }) => amount > 0 && (
+      good === 'charter' || prices[good] > BASE_PRICES[good] * (round % 6 < 3 ? 0.95 : 1.08)
+    )) || null;
 }
 
 function act(player, market, round, rules) {
@@ -204,11 +221,11 @@ function act(player, market, round, rules) {
   const emit = event => { if (event) events.push(event); };
 
   while (available >= 2) {
-    const sellGood = player.style === 'adaptive'
+    const sellIntent = player.style === 'adaptive'
       ? shouldSellMica(player, market.prices)
       : shouldSellHermes(player, market.prices, round);
-    if (sellGood) {
-      emit(sell(player, sellGood, market.prices, round, player.style === 'adaptive' ? 'price signal' : 'momentum'));
+    if (sellIntent) {
+      emit(sell(player, sellIntent.good, market.prices, round, player.style === 'adaptive' ? 'price signal' : 'momentum', sellIntent.amount));
       available -= 2;
       continue;
     }
@@ -270,6 +287,10 @@ function snapshotPlayer(player, prices, rules) {
     craftedUnits: player.craftedUnits,
     soldUnits: player.soldUnits,
     trades: player.trades,
+    craftedByRecipe: { ...player.craftedByRecipe },
+    soldByGood: { ...player.soldByGood },
+    highestTier: player.highestTier,
+    chainCompletions: player.chainCompletions,
     lastAction: player.lastAction,
     inventory: { ...player.inventory },
   };
@@ -279,8 +300,8 @@ export function createTradeUpCompetition(options = {}) {
   const rules = { ...TRADE_UP_RULES, ...options, contestants: { ...TRADE_UP_RULES.contestants, ...(options.contestants || {}) } };
   const market = createMarket(rules.seed);
   const players = [
-    createContestant('mica', 'Mica', 'adaptive', rules.contestants.mica),
-    createContestant('hermes', 'Hermes', 'momentum', rules.contestants.hermes),
+    createContestant('mica', 'Mica', 'adaptive', rules.contestants.mica, rules.startingCoins),
+    createContestant('hermes', 'Hermes', 'momentum', rules.contestants.hermes, rules.startingCoins),
   ];
   return {
     rules,

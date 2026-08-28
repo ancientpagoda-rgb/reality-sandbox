@@ -16,6 +16,9 @@ const elements = {
   hermesWealth: document.getElementById('hermes-wealth'),
   micaStats: document.getElementById('mica-stats'),
   hermesStats: document.getElementById('hermes-stats'),
+  micaChain: document.getElementById('mica-chain'),
+  hermesChain: document.getElementById('hermes-chain'),
+  chainStatus: document.getElementById('chain-status'),
 };
 
 let state = createTradeUpCompetition();
@@ -36,6 +39,11 @@ function renderStats(target, player) {
     ['Sold', player.soldUnits],
     ['Last', player.lastAction],
   ].map(([label, value]) => `<dt>${label}</dt><dd>${value}</dd>`).join('');
+}
+
+function renderChain(target, player) {
+  const crafted = player.craftedByRecipe;
+  target.textContent = `tier ${player.highestTier}/3 · ${crafted.tools} tools · ${crafted.luxury} luxury · ${crafted.charter} charters`;
 }
 
 function drawChart() {
@@ -83,6 +91,12 @@ function render() {
   elements.hermesWealth.textContent = money(hermes.wealth);
   renderStats(elements.micaStats, mica);
   renderStats(elements.hermesStats, hermes);
+  renderChain(elements.micaChain, mica);
+  renderChain(elements.hermesChain, hermes);
+  const leader = mica.chainCompletions === hermes.chainCompletions
+    ? 'Both strategies are progressing evenly through the chain.'
+    : `${mica.chainCompletions > hermes.chainCompletions ? 'Mica' : 'Hermes'} is leading the charter chain with ${Math.max(mica.chainCompletions, hermes.chainCompletions)} completions.`;
+  elements.chainStatus.textContent = leader;
   elements.allocation.textContent = `Each contestant receives ${mica.computeBudget.toFixed(0)} of ${state.rules.totalComputeUnits.toFixed(0)} fixed compute units. Browser logical cores: ${navigator.hardwareConcurrency || 'unknown'} (advisory; no OS-level partitioning).`;
   elements.ledger.innerHTML = snapshot.events.length
     ? snapshot.events.slice().reverse().map(event => `<li>r${event.round} · ${event.actor} ${event.detail}</li>`).join('')
