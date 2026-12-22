@@ -3,7 +3,7 @@ import { createWorld } from './core/world.js';
 import { createSphericalStepper } from './core/sphere.js';
 import { createModuleHost } from './core/module-host.js';
 import { createOrbitalSystem } from './core/orbital-system.js';
-import { createLofiLivingRuntime } from './core/lofi-living-runtime.js?v=20260807-unified-performance-v1';
+import { createLofiLivingRuntime } from './core/lofi-living-runtime.js?v=20261222-2d-exploration-guide';
 import {
   configurePlanetGeneration,
   getPlanetGenerationState,
