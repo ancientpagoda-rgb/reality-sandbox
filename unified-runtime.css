@@ -48,6 +48,10 @@ select { font: inherit; }
   inset: 0;
   overflow: hidden;
   background:
+    radial-gradient(circle at 12% 18%, rgb(220 235 225 / 0.34) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 78% 24%, rgb(220 235 225 / 0.24) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 34% 72%, rgb(220 235 225 / 0.22) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 88% 78%, rgb(220 235 225 / 0.2) 0 1px, transparent 1.5px),
     radial-gradient(circle at 50% 45%, rgb(var(--jade-rgb) / 0.2), transparent 34%),
     radial-gradient(circle at 50% 50%, #202925 0%, #121716 58%, #0b0e0f 100%);
 }
@@ -459,4 +463,34 @@ select { font: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; }
+}
+
+
+/* Discoverable controls for the unobstructed planet view. */
+.planet-pulse__controls {
+  display: grid;
+  gap: 5px;
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid rgb(var(--jade-rgb) / .2);
+  color: #b9c8bf;
+  font-size: 11px;
+  line-height: 1.45;
+}
+.planet-pulse__controls strong {
+  color: #e4eee7;
+  font: 700 9px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.planet-pulse__controls kbd {
+  display: inline-block;
+  min-width: 19px;
+  padding: 1px 4px;
+  border: 1px solid rgb(var(--jade-rgb) / .35);
+  border-radius: 4px;
+  background: rgb(0 0 0 / .25);
+  color: #f0e5c8;
+  font: 700 10px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  text-align: center;
 }
