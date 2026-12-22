@@ -14,7 +14,7 @@ https://ancientpagoda-rgb.github.io/cosmic-ecology-sandbox/
 
 The public root provides:
 
-- one procedural spherical planet;
+- one procedural 2D planet map in the classic PixiJS renderer;
 - one PixiJS renderer and one authoritative fixed simulation clock;
 - terrain generated from spherical plate and noise fields;
 - evaporation, clouds, precipitation, soil water, runoff, rivers, lakes, floods, droughts, tides, and seasons;
@@ -42,7 +42,7 @@ by mining simulated resources, crafting trade-up recipes, and selling into the
 same seeded market.
 It does not perform cryptocurrency mining, network trading, or real-money orders.
 
-The globe renderer reads `core/planet.js`, `core/living-systems.js`, `core/water-cycle.js`, `core/world.js`, and `core/biosphere.js` directly. It does not replace the canvas, monkey-patch a second renderer, or draw an unrelated Earth surface over the simulated planet.
+The 2D planet renderer reads `core/planet.js`, `core/living-systems.js`, `core/water-cycle.js`, `core/world.js`, and `core/biosphere.js` directly. It does not replace the canvas, monkey-patch a second renderer, or draw an unrelated Earth surface over the simulated planet.
 
 The seasonal-resource and trait-journal design is informed by [BiomeSimulator](https://github.com/andrenepomuceno/BiomeSimulator) (Apache-2.0) and [Genesis](https://github.com/bukkbeek/Genesis) (MIT). Eidolon implements its own deterministic browser modules and preserves those projects’ credit separately from its code.
 
@@ -63,7 +63,7 @@ procedural orbit, seasons, and tides
 → coupled water cycle
 → plants, animals, and evolution
 → climate and terrain feedbacks
-→ one PixiJS living-planet renderer and inspector
+→ one PixiJS 2D living-planet renderer and inspector
 ```
 
 The module host is the only authoritative simulation clock. PixiJS renders manually with `autoStart: false` and `sharedTicker: false`.
