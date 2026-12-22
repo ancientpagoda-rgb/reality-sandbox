@@ -206,7 +206,13 @@ export function createLofiLivingRuntime(world, dependencies, options = {}) {
         <button type="button" data-pulse-observe>Observe Saltglass</button>
         <button type="button" data-pulse-release>Release drought lineage</button>
         <button type="button" data-pulse-advance>Advance season</button>
-      </div>`;
+      </div>
+      <p class="planet-pulse__controls">
+        <strong>Explore the planet</strong>
+        Drag to rotate · scroll or pinch to zoom · select a region to inspect it.
+        Press <kbd>+</kbd> or <kbd>−</kbd> to zoom, and <kbd>0</kbd> or <kbd>Home</kbd> to reset the view.
+        Double-click to reset the view.
+      </p>`;
     host.append(evolutionPanel);
     host.append(foundryPanel);
     host.append(shell);
