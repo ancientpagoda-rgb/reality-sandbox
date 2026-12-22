@@ -3,11 +3,6 @@ const rendererChoice = params.get('renderer');
 const explicitEnable = rendererChoice === 'spherical' || params.get('experimentalSpherical') === '1';
 const explicitDisable = rendererChoice === 'classic' || rendererChoice === 'lofi' || rendererChoice === 'legacy' || params.get('experimentalSpherical') === '0';
 
-let storedChoice = null;
-try {
-  storedChoice = globalThis.localStorage?.getItem('eidolon.experimentalSphericalRenderer') ?? null;
-} catch {}
-
 // The classic 2D Pixi planet is the production default again.
 // Enable the experimental 3D renderer only with an explicit URL request.
 const enabled = explicitEnable && !explicitDisable;
