@@ -8,18 +8,16 @@ try {
   storedChoice = globalThis.localStorage?.getItem('eidolon.experimentalSphericalRenderer') ?? null;
 } catch {}
 
-// The continuous Three.js spherical renderer is now the production default.
-// Keep a URL/localStorage escape hatch so the legacy Pixi globe can still be
-// reached for diagnostics without shipping its blocky 10 px terrain overview
-// to normal visitors.
-const enabled = explicitDisable ? false : explicitEnable ? true : storedChoice === '0' ? false : true;
+// The classic 2D Pixi planet is the production default again.
+// Enable the experimental 3D renderer only with an explicit URL request.
+const enabled = explicitEnable && !explicitDisable;
 
 document.documentElement.dataset.experimentalSphericalRenderer = enabled ? 'enabled' : 'disabled';
 document.documentElement.dataset.rootRenderer = enabled ? 'single-spherical-world' : 'legacy-pixi-globe';
 
 window.realitySandboxExperimentalSphericalRenderer = {
   enabled,
-  productionDefault: true,
+  productionDefault: false,
   enablePersistently() {
     try { localStorage.setItem('eidolon.experimentalSphericalRenderer', '1'); } catch {}
     return true;
